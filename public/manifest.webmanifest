@@ -1,0 +1,10 @@
+{
+  "name": "SUPER DTP V5 — Marathi Publishing Studio",
+  "short_name": "SUPER DTP V5",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#142c4e",
+  "lang": "mr",
+  "description": "Marathi-first desktop publishing and newsroom workspace"
+}
