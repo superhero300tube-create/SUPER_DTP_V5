@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142c4e"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/v5.css">
+<title>SUPER DTP V5 — मराठी प्रकाशन स्टुडिओ</title></head>
+<body>
+<header class="bar"><div class="brand">📰 <span>SUPER DTP V5</span><small>MARATHI • DTP • PRINT STUDIO</small></div><div class="barRight"><span id="connection" class="status">● तपासत आहे</span><button id="saveProject">जतन करा</button><button id="exportPdf" class="primary">PDF तयार करा</button></div></header>
+<div class="shell">
+<aside class="sidebar">
+<nav id="tabs">
+<button class="tab active" data-tab="intake">01 · बातमी इनपुट</button><button class="tab" data-tab="agents">02 · AI Agents</button><button class="tab" data-tab="pages">03 · पान नियोजन</button><button class="tab" data-tab="studio">04 · DTP स्टुडिओ</button><button class="tab" data-tab="images">05 · फोटो स्टुडिओ</button><button class="tab" data-tab="ai">06 · AI कमांड सेंटर</button><button class="tab" data-tab="proof">07 · शुद्धलेखन</button><button class="tab" data-tab="export">08 · PDF / Export</button>
+</nav>
+<div class="sidebarFoot"><span id="saveState">स्थानिक प्रोजेक्ट</span><small>Online + Offline PWA</small></div>
+</aside>
+<main>
+<section class="view active" id="intake">
+<div class="heading"><div><p class="eyebrow">NEWSROOM WORKSPACE</p><h1>बातम्या आणि संदर्भ जमा करा</h1><p>मजकूर, PDF, फोटो किंवा विषयाच्या नोट्स एकाच ठिकाणी जोडा.</p></div><span class="pill">मराठी आवृत्ती</span></div>
+<div class="card">
+<h2>नवीन इनपुट</h2><label>इनपुटचा प्रकार<select id="inputType"><option>बातमीचा मजकूर</option><option>विषयाच्या नोट्स</option><option>फोटो / प्रतिमा</option><option>PDF बातमी</option><option>संदर्भ / स्रोत</option></select></label>
+<label>शीर्षक / विषय<input id="inputTitle" placeholder="उदा. पुणे शहरातील पाणीपुरवठा"></label>
+<label>मजकूर / नोट्स<textarea id="inputText" rows="5" placeholder="बातमीचा मजकूर किंवा संबंधित नोट्स येथे पेस्ट करा..."></textarea></label>
+<label>फाइल जोडा<input id="inputFiles" type="file" multiple accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp"></label>
+<div class="row"><button id="addInput" class="primary">इनपुट जोडा</button><button id="clearInput">फॉर्म साफ करा</button></div>
+<p class="muted">TXT/MD मजकूर थेट वाचला जातो. PDF व प्रतिमा संदर्भ म्हणून जोडल्या जातात; PDF मधील मजकूर काढण्यासाठी पुढील आवृत्तीत PDF OCR/Parser जोडता येईल.</p>
+</div>
+<div class="card"><div class="cardHead"><h2>न्यूजरूम इनबॉक्स</h2><span id="inputCount" class="pill">0 इनपुट</span></div><div id="inbox" class="inbox empty">अजून इनपुट जोडलेले नाहीत.</div></div>
+</section>
+
+<section class="view" id="agents">
+<div class="heading"><div><p class="eyebrow">MULTI-AGENT PIPELINE</p><h1>AI उत्पादन टीम</h1><p>प्रत्येक Agent आपले काम करेल. महत्त्वाचे बदल मानवी मंजुरीनंतरच लागू होतील.</p></div><button id="runPipeline" class="primary">संपूर्ण प्रक्रिया चालवा</button></div>
+<div class="agentGrid">
+<div class="agent card"><b>01 · Research Agent</b><h3>बातमी संशोधन</h3><p>इनपुट, नोट्स आणि संदर्भ एकत्र करतो.</p><span class="agentState">प्रतीक्षेत</span></div>
+<div class="agent card"><b>02 · Marathi Editor</b><h3>बातमी लेखन</h3><p>मथळा, उपमथळा आणि बातमीचा मसुदा.</p><span class="agentState">प्रतीक्षेत</span></div>
+<div class="agent card"><b>03 · Page Planner</b><h3>पान नियोजन</h3><p>विभाग आणि पानांमध्ये बातम्या वाटतो.</p><span class="agentState">प्रतीक्षेत</span></div>
+<div class="agent card"><b>04 · DTP Designer</b><h3>पान डिझाइन</h3><p>कॉलम, फोटो, हेडलाइन आणि बॉक्स मांडतो.</p><span class="agentState">प्रतीक्षेत</span></div>
+<div class="agent card"><b>05 · Proofreader</b><h3>मराठी शुद्धलेखन</h3><p>स्पेलिंग, मात्रा आणि विरामचिन्हे तपासतो.</p><span class="agentState">प्रतीक्षेत</span></div>
+<div class="agent card"><b>06 · PDF Producer</b><h3>प्रिंट आउटपुट</h3><p>प्रीफ्लाइट तपासणी व PDF Export.</p><span class="agentState">प्रतीक्षेत</span></div>
+</div><div class="card"><h2>Agent कार्यनोंद</h2><div id="agentLog" class="log">प्रक्रिया सुरू झाल्यावर येथे नोंदी दिसतील.</div><p class="muted">या Starter मध्ये Agent pipeline नियमाधारित डेमो आहे. प्रत्यक्ष AI लेखनासाठी सुरक्षित backend आणि तुमच्या निवडलेल्या LLM API ची जोडणी आवश्यक आहे.</p></div>
+</section>
+
+<section class="view" id="pages">
+<div class="heading"><div><p class="eyebrow">EDITION PLANNER</p><h1>अंक आणि पान नियोजन</h1><p>आवृत्तीचा आकार आणि विभाग ठरवा.</p></div></div>
+<div class="card"><div class="grid2"><label>वृत्तपत्राचे नाव<input id="paperName" value="दैनिक जनवाणी"></label><label>आवृत्ती<input id="edition" value="पुणे आवृत्ती"></label><label>दिनांक<input id="paperDate" type="date"></label><label>एकूण पाने<select id="pageCount"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>24</option></select></label><label>पेपर आकार<select id="paperSize"><option>A3</option><option>A4</option><option>Broadsheet</option></select></label><label>कॉलम<select id="columnCount"><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label></div><button id="makePages" class="primary">पानांची रचना तयार करा</button></div>
+<div class="card"><h2>पानांची यादी</h2><div id="pageList" class="pageList"></div></div>
+</section>
+
+<section class="view" id="studio">
+<div class="heading"><div><p class="eyebrow">DESKTOP PUBLISHING</p><h1>DTP डिझाइन स्टुडिओ</h1><p>पान निवडा, मजकूर/फोटो जोडा आणि घटक मांडणी करा.</p></div><div class="row"><button id="addText">+ मजकूर फ्रेम</button><button id="addPhoto">+ फोटो फ्रेम</button></div></div>
+<div class="studioLayout"><div class="toolbox card"><h3>PageMaker-सदृश साधने</h3><label>निवडलेला घटक<select id="elementSelect"><option value="">घटक निवडा</option></select></label><label>फॉन्ट आकार<input id="fontSize" type="number" min="8" max="72" value="18"></label><label>मजकूर रंग<input id="fontColor" type="color" value="#171717"></label><label>बॉक्स पार्श्वभूमी<input id="boxColor" type="color" value="#ffffff"></label><label>कॉलम गॅप (px)<input id="columnGap" type="number" value="14"></label><div class="toolButtons"><button id="boldText">ठळक</button><button id="alignCenter">मध्यभागी</button><button id="deleteElement">हटवा</button><button id="raiseElement">वर आणा</button></div><hr><h3>मास्टर पेज / ग्रिड</h3><label><input type="checkbox" id="showGuides" checked> मार्गदर्शक रेषा दाखवा</label><label>मार्जिन (mm)<input id="margin" type="number" value="10"></label><p class="muted">घटक माऊसने ड्रॅग करा. मजकूरावर डबल क्लिक करून संपादन करा. User आणि AI दोघेही समान लेआउट घटक वापरतात.</p></div>
+<div class="canvasWrap"><div class="canvasTop"><span id="activePageLabel">पान १</span><span>Preview Canvas · A3 अनुपात</span></div><div id="pageCanvas" class="pageCanvas"><div class="guide"></div><div class="masthead">दैनिक जनवाणी</div><div class="canvasSub">पुणे आवृत्ती · आजचा अंक</div><div class="canvasHeadline" contenteditable="true">आजच्या महत्त्वाच्या बातम्या</div><div class="canvasBody" contenteditable="true">मराठी वृत्तपत्राच्या पानाचा मजकूर येथे संपादित करा. डावीकडील साधनांमधून नवीन मजकूर फ्रेम किंवा फोटो फ्रेम जोडा.</div></div></div></div>
+</section>
+
+
+<section class="view" id="images">
+<div class="heading"><div><p class="eyebrow">IMAGE DESK</p><h1>फोटो आणि प्रतिमा स्टुडिओ</h1><p>फोटो जोडा, क्रॉप/फिट करा, आकार व रंग समायोजित करा आणि पानावर वापरा.</p></div></div>
+<div class="imageStudio">
+ <div class="card">
+  <h2>प्रतिमा इनपुट</h2>
+  <label>फोटो / लोगो / जाहिरात प्रतिमा<input id="imageUpload" type="file" accept="image/*" multiple></label>
+  <div class="row"><button id="imageFromFiles" class="primary">प्रतिमा लायब्ररीत जोडा</button><button id="clearImageLib">लायब्ररी साफ करा</button></div>
+  <div id="imageLibrary" class="imageLibrary">प्रतिमा जोडलेल्या नाहीत.</div>
+ </div>
+ <div class="card">
+  <h2>प्रतिमा संपादन</h2>
+  <div class="imagePreviewWrap"><canvas id="imagePreview" width="900" height="560"></canvas></div>
+  <div class="grid2">
+   <label>Brightness <input id="imgBrightness" type="range" min="50" max="150" value="100"></label>
+   <label>Contrast <input id="imgContrast" type="range" min="50" max="150" value="100"></label>
+   <label>Saturation <input id="imgSaturation" type="range" min="0" max="200" value="100"></label>
+   <label>Grayscale <input id="imgGray" type="range" min="0" max="100" value="0"></label>
+   <label>Zoom / Crop <input id="imgZoom" type="range" min="50" max="200" value="100"></label>
+   <label>Rotation <select id="imgRotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+  </div>
+  <div class="row"><button id="resetImage">मूळ स्थिती</button><button id="downloadImage" class="primary">संपादित फोटो डाउनलोड</button><button id="placeImage">निवडलेला फोटो पानावर ठेवा</button></div>
+  <p class="muted">फिल्टर व क्रॉप preview browser मध्ये होतात. मूळ प्रतिमा स्वतंत्रपणे सुरक्षित ठेवली जाते.</p>
+ </div>
+</div>
+</section>
+<section class="view" id="ai">
+<div class="heading"><div><p class="eyebrow">AI COMMAND & LEARNING CENTER</p><h1>AI कमांड सेंटर</h1><p>Text / Voice Commands, LLM सेटिंग, User Training आणि Task Memory.</p></div><span class="pill">User + Admin Controls</span></div>
+<div class="card">
+ <h2>AI Chat आणि कमांड</h2>
+ <label>तुमची सूचना<textarea id="aiCommand" rows="3" placeholder="उदा. पान १ वर मुख्य बातमी मोठ्या अक्षरात ठेवा. बातमीतील नावे बदलू नका."></textarea></label>
+ <div class="row"><button id="voiceCommand">🎙️ आवाजाने सांगा</button><button id="sendCommand" class="primary">कमांड चालवा</button><button id="stopVoice">आवाज थांबवा</button></div>
+ <div id="voiceStatus" class="muted">Voice input साठी browser speech recognition उपलब्ध असणे आवश्यक आहे.</div>
+ <div id="aiChatLog" class="log">AI सहाय्यक तयार आहे. LLM API जोडल्यावर बाह्य AI कडून प्रतिसाद मिळू शकतो.</div>
+</div>
+<div class="grid2">
+ <div class="card">
+  <h2>LLM Model Connector</h2>
+  <label>Provider<select id="llmProvider"><option value="openai">OpenAI-compatible API</option><option value="groq">Groq</option><option value="gemini">Gemini</option><option value="ollama">Local Ollama</option></select></label>
+  <label>API Base URL<input id="llmBase" placeholder="उदा. https://api.groq.com/openai/v1"></label>
+  <label>Model ID<input id="llmModel" placeholder="उदा. llama-3.3-70b-versatile"></label>
+  <label>API Key<input id="llmKey" type="password" placeholder="API key (फक्त या browser session मध्ये)"></label>
+  <div class="row"><button id="saveLlm">सेटिंग जतन</button><button id="testLlm" class="primary">कनेक्शन तपासा</button></div>
+  <p class="muted">Production मध्ये API Key browser मध्ये ठेवू नका. सुरक्षित backend environment variables वापरा. हा UI prototype आहे; backend proxy जोडणे आवश्यक आहे.</p>
+ </div>
+ <div class="card">
+  <h2>User / Admin Training</h2>
+  <label>Training Rule / पसंती<textarea id="trainingRule" rows="3" placeholder="उदा. प्रत्येक पानावर ५ कॉलम वापरा. व्यक्ती व गावांची नावे जशीच्या तशी ठेवा."></textarea></label>
+  <label>प्राधान्य<select id="trainingScope"><option>User Preference</option><option>Admin Rule</option><option>Project-wide Rule</option></select></label>
+  <button id="saveTraining" class="primary">नियम शिकवा / जतन करा</button>
+  <div id="trainingList" class="trainingList"></div>
+ </div>
+</div>
+<div class="card">
+ <h2>Task Memory आणि पुढील वेळची कामे</h2>
+ <p class="muted">पूर्ण झालेली कामे, User मंजुरी आणि पुढील वेळी पुन्हा वापरायच्या सूचना जतन करा.</p>
+ <label>Task / पुढील काम<input id="taskTitle" placeholder="उदा. रविवारच्या अंकासाठी पहिल्या पानाचे डिझाइन"></label>
+ <label>तपशील<textarea id="taskDetail" rows="2" placeholder="कामाची अट, पान क्रमांक, आकार, विशेष सूचना..."></textarea></label>
+ <div class="row"><button id="addTask" class="primary">Task जतन करा</button><button id="exportLearning">Training / Task Backup</button></div>
+ <div id="taskList" class="taskList"></div>
+</div>
+<div class="card">
+ <h2>Agent Action Permissions</h2>
+ <p class="muted">Agents सूचना समजू शकतात; परंतु बाह्य प्रणाली बदलणे, प्रकाशित करणे, किंवा बातमीतील तथ्य बदलणे यासाठी मंजुरी आवश्यक आहे.</p>
+ <div class="permissionList">
+  <label><input type="checkbox" checked disabled> डिझाइन बदल सुचवणे</label>
+  <label><input type="checkbox" checked> पानातील घटक हलवणे</label>
+  <label><input type="checkbox"> बातमीचा मजकूर बदलणे (मंजुरीनंतर)</label>
+  <label><input type="checkbox"> नाव / ठिकाण बदलणे (Admin मंजुरीनंतरच)</label>
+  <label><input type="checkbox"> PDF अंतिम Export (User मंजुरीनंतर)</label>
+ </div>
+</div>
+</section>
+
+<section class="view" id="proof">
+<div class="heading"><div><p class="eyebrow">MARATHI LANGUAGE QA</p><h1>मराठी शुद्धलेखन तपासणी</h1><p>चुका शोधा, सूचना पाहा आणि मंजुरीनंतर दुरुस्ती करा.</p></div></div>
+<div class="card"><label>तपासायचा मजकूर<textarea id="proofText" rows="9" placeholder="मराठी बातमी येथे पेस्ट करा..."></textarea></label><div class="row"><button id="checkProof" class="primary">चुका तपासा</button><button id="applyProof">सुचवलेल्या दुरुस्त्या लागू करा</button></div><div id="proofResults" class="proofResults">तपासणी बाकी आहे.</div><p class="muted">स्थानिक नियमाधारित तपासणी सर्व मराठी चुका पकडू शकत नाही. अंतिम प्रकाशनापूर्वी मानवी संपादकाची तपासणी आवश्यक आहे.</p></div>
+</section>
+
+<section class="view" id="export">
+<div class="heading"><div><p class="eyebrow">PRINT PRODUCTION</p><h1>PDF आणि प्रोजेक्ट Export</h1><p>प्रिंटपूर्व तपासणी करून आउटपुट तयार करा.</p></div></div>
+<div class="card"><h2>Preflight Checklist</h2><div id="preflight" class="checklist"></div><button id="runPreflight" class="primary">प्रीफ्लाइट तपासणी</button></div>
+<div class="card"><h2>फाइल तयार करा</h2><div class="exportGrid"><button id="printPdf" class="primary">PDF / प्रिंट</button><button id="exportRtf">PageMaker साठी RTF</button><button id="exportHtml">Editable HTML Layout</button><button id="exportJson">पूर्ण प्रोजेक्ट JSON</button></div><p class="muted">मूळ Adobe PageMaker .PMD फाइल या स्वतंत्र सॉफ्टवेअरमधून थेट तयार होत नाही. RTF/HTML हे पुनर्मांडणीसाठी सहाय्यक फॉर्मॅट आहेत.</p></div>
+</section>
+</main></div>
+<div id="toast" class="toast"></div><script src="/app.js"></script><script src="/v5.js"></script></body></html>
